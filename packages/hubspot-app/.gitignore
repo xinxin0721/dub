@@ -1,0 +1,5 @@
+# Generated HubSpot config files (do not edit directly)
+# Source configs live in config/{production,preview}/ and are
+# copied here by scripts/manifest.js before upload.
+src/app/app-hsmeta.json
+src/app/webhooks/webhooks-hsmeta.json

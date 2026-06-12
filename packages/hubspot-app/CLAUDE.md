@@ -92,6 +92,15 @@ IMPORTANT: IF THE 'HubSpot' MCP SERVER IS INSTALLED USE THE TOOLS BEFORE TRYING 
 - `hs auth` will authenticate a new account. This will require a user to open a browser and paste a token in a CLI prompt.
 - All the commands for managing HubSpot accounts in the CLI are subcommands of `hs account`
 
+## Environment-Specific Configuration
+
+- HubSpot configs are split by environment in `config/{production,preview}/`
+- **Production** (`config/production/`): `app.dub.co` — `distribution: marketplace`, `auth.type: oauth`
+- **Preview** (`config/preview/`): `preview.dub.co` — `distribution: private`, `auth.type: static`
+- The `*-hsmeta.json` files in `src/app/` are **generated** by `scripts/manifest.js` — do NOT edit them directly
+- Before uploading, always run `manifest.js prepare <env>` (or use `pnpm upload:<env>`) to validate and copy the correct config to `src/`
+- The manifest validator prevents cross-environment contamination (e.g., preview callback URL with production webhook URL)
+
 ## General
 
 - Follow existing patterns in the codebase

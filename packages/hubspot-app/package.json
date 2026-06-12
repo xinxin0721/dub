@@ -5,7 +5,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "hs": "hs"
+    "hs": "hs",
+    "prepare:production": "node scripts/manifest.js prepare production",
+    "prepare:preview": "node scripts/manifest.js prepare preview",
+    "upload:production": "node scripts/manifest.js prepare production && hs project upload",
+    "upload:preview": "node scripts/manifest.js prepare preview && hs project upload",
+    "validate": "node scripts/manifest.js validate production && node scripts/manifest.js validate preview",
+    "clean": "node scripts/manifest.js clean"
   },
   "dependencies": {
     "@hubspot/cli": "^7.6.2"
