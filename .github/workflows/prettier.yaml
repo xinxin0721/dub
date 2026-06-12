@@ -10,8 +10,43 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  validate-workflow:
     runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Validate no write commands in this workflow
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const yaml = require('js-yaml');
+            const workflowPath = '.github/workflows/prettier.yaml';
+            const content = fs.readFileSync(workflowPath, 'utf8');
+            const workflow = yaml.load(content);
+            const forbidden = ['pnpm run format', 'pnpm format', 'npx prettier --write', 'prettier --write'];
+            const violations = [];
+            for (const [jobName, job] of Object.entries(workflow.jobs)) {
+              for (const step of job.steps || []) {
+                if (step.run) {
+                  for (const cmd of forbidden) {
+                    if (step.run.includes(cmd)) {
+                      violations.push(`Job "${jobName}", step "${step.name || '(unnamed)'}": contains forbidden command "${cmd}"`);
+                    }
+                  }
+                }
+              }
+            }
+            if (violations.length > 0) {
+              core.setFailed(`Workflow contains file-writing format commands:\n${violations.join('\n')}`);
+            } else {
+              core.info('Workflow validation passed: no write commands found.');
+            }
+
+  prettier-check:
+    runs-on: ubuntu-latest
+    needs: validate-workflow
     steps:
       - name: Check out code
         uses: actions/checkout@v4
@@ -21,9 +56,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install
-
-      - name: Fix prettier issues
-        run: pnpm run format
 
       - name: Check prettier format
         run: pnpm run prettier-check
