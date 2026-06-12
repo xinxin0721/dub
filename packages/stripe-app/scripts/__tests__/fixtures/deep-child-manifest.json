@@ -1,0 +1,4 @@
+{
+  "extends": "child-manifest.json",
+  "version": "2.0.0"
+}

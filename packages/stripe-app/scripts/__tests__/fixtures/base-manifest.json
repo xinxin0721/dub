@@ -1,0 +1,29 @@
+{
+  "$schema": "https://stripe.com/stripe-app.schema.json",
+  "id": "test.app",
+  "name": "Test App",
+  "version": "1.0.0",
+  "ui_extension": {
+    "views": [
+      {
+        "viewport": "settings",
+        "component": "Settings"
+      }
+    ],
+    "content_security_policy": {
+      "connect-src": [
+        "https://api.example.com/v1"
+      ],
+      "purpose": ""
+    }
+  },
+  "allowed_redirect_uris": [
+    "https://app.example.com/callback"
+  ],
+  "post_install_action": {
+    "type": "settings",
+    "url": ""
+  },
+  "distribution_type": "public",
+  "stripe_api_access_type": "oauth"
+}

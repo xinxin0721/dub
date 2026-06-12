@@ -1,0 +1,17 @@
+{
+  "id": "blank-url.app",
+  "name": "Blank URL App",
+  "allowed_redirect_uris": [
+    "",
+    "https://app.example.com/callback"
+  ],
+  "ui_extension": {
+    "content_security_policy": {
+      "connect-src": [
+        "https://api.example.com/v1",
+        "   "
+      ],
+      "purpose": ""
+    }
+  }
+}

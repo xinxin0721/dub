@@ -1,0 +1,4 @@
+{
+  "extends": "base-manifest.json",
+  "name": "Child App"
+}
