@@ -120,6 +120,11 @@ module.exports = withPlausibleProxy({
             key: "X-DNS-Prefetch-Control",
             value: "on",
           },
+        ],
+      },
+      {
+        source: "/((?!embed/).*)",
+        headers: [
           {
             key: "X-Frame-Options",
             value: "DENY",
