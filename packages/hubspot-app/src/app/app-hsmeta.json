@@ -8,7 +8,6 @@
     "auth": {
       "type": "oauth",
       "redirectUrls": [
-        "https://app.dub.co/api/hubspot/callback",
         "https://preview.dub.co/api/hubspot/callback"
       ],
       "requiredScopes": [

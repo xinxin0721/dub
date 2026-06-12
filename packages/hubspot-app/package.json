@@ -5,7 +5,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "hs": "hs"
+    "hs": "hs",
+    "validate": "node scripts/validate-manifest.js",
+    "prepare:production": "node scripts/prepare-upload.js --env production",
+    "prepare:preview": "node scripts/prepare-upload.js --env preview"
   },
   "dependencies": {
     "@hubspot/cli": "^7.6.2"
