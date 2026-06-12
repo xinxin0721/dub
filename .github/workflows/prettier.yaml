@@ -22,8 +22,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Fix prettier issues
-        run: pnpm run format
-
       - name: Check prettier format
         run: pnpm run prettier-check
+
+      - name: Guard — block format commands on PR
+        run: node scripts/ci-prettier-guard.js
