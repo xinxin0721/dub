@@ -15,7 +15,8 @@
     "dev": "tsup --watch",
     "check-types": "tsc --noEmit",
     "preview": "vite --port=3101 --open",
-    "prepublishOnly": "node ./prepublish.js"
+    "prepublishOnly": "node ./prepublish.js",
+    "postpublish": "node ./postpublish.js"
   },
   "peerDependencies": {
     "react": "^19.0.0",
