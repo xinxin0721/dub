@@ -23,11 +23,25 @@ jobs:
       - name: Install dependencies & build
         run: pnpm --filter @dub/embed-core build
 
-      # - name: Deploy to Cloudflare Pages (https://www.dubcdn.com/embed/script.js)
-      #   uses: cloudflare/wrangler-action@v3
-      #   with:
-      #     apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_KEY }}
-      #     accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      #     command: pages deploy dist/embed/script.js --project-name=dub-cdn --commit-dirty=true
-      #     workingDirectory: packages/embeds/core
-      #     packageManager: pnpm
+      - name: Validate build artifact
+        run: |
+          if [ ! -s packages/embeds/core/dist/embed/script.js ]; then
+            echo "::error::dist/embed/script.js is missing or empty"
+            exit 1
+          fi
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: embed-script
+          path: packages/embeds/core/dist/embed/script.js
+
+      - name: Deploy to Cloudflare Pages (https://www.dubcdn.com/embed/script.js)
+        if: ${{ secrets.CLOUDFLARE_PAGES_API_KEY != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_KEY }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist/embed/script.js --project-name=dub-cdn --commit-dirty=true
+          workingDirectory: packages/embeds/core
+          packageManager: pnpm
