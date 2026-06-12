@@ -19,6 +19,7 @@
     ]
   },
   "scripts": {
+    "generate-manifest": "node scripts/generate-manifest.js",
     "lint": "eslint --ext ts,tsx src",
     "test": "jest"
   },

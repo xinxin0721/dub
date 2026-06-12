@@ -39,6 +39,7 @@ next-env.d.ts
 # miscellaneous
 apps/web/scripts/fix.ts
 packages/stripe-app/.build/*
+packages/stripe-app/stripe-app.*.generated.json
 .react-email
 .contentlayer
 .vscode
