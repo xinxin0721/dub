@@ -110,7 +110,7 @@ module.exports = withPlausibleProxy({
   async headers() {
     return [
       {
-        source: "/:path*",
+        source: "/((?!embed(?:/|$)).*)",
         headers: [
           {
             key: "Referrer-Policy",
