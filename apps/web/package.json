@@ -16,6 +16,7 @@
     "prisma:generate": "dotenv-flow -e .env -- pnpm --filter=@dub/prisma generate",
     "prisma:push": "dotenv-flow -e .env -- pnpm --filter=@dub/prisma push",
     "prisma:studio": "dotenv-flow -e .env -- pnpm --filter=@dub/prisma studio",
+    "db:doctor": "tsx ./scripts/db-doctor.ts",
     "prisma:format": "dotenv-flow -e .env -- pnpm --filter=@dub/prisma format"
   },
   "dependencies": {
