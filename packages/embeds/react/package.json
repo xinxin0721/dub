@@ -15,7 +15,8 @@
     "dev": "tsup --watch",
     "check-types": "tsc --noEmit",
     "preview": "vite --port=3101 --open",
-    "prepublishOnly": "node ./prepublish.js"
+    "prepublishOnly": "node ./prepublish.js",
+    "postpublish": "node ./prepublish.js --restore"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -34,7 +35,7 @@
     "vite": "5.2.9"
   },
   "dependencies": {
-    "@dub/embed-core": "^0.0.18",
+    "@dub/embed-core": "workspace:*",
     "class-variance-authority": "^0.7.0"
   },
   "author": "Steven Tey <stevensteel97@gmail.com>",

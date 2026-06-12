@@ -36,6 +36,9 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 
+# prepublish backup
+.package.json.prepublish
+
 # miscellaneous
 apps/web/scripts/fix.ts
 packages/stripe-app/.build/*
