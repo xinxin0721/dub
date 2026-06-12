@@ -18,11 +18,13 @@
     "publish-ui": "turbo build --filter='@dub/ui' && cd packages/ui && npm publish && cd ../../",
     "publish-utils": "turbo build --filter='@dub/utils' && cd packages/utils && npm publish && cd ../../",
     "script": "echo 'Run this script in apps/web'",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "check-workflows": "node scripts/check-workflows.js"
   },
   "devDependencies": {
     "@dub/tailwind-config": "workspace:*",
     "eslint": "^8.48.0",
+    "js-yaml": "^4.1.0",
     "prettier": "^3.2.5",
     "prettier-plugin-organize-imports": "^3.2.4",
     "prettier-plugin-tailwindcss": "^0.6.0",
